@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // LIONXE.COM — SCORECARD SIMULATOR PAGE (Server Component Wrapper)
 // Full SEO: Metadata + JSON-LD Schemas + AEO/GEO Optimization
-// File: app/scorecard/page.tsx
+// File: app/scorecard-system/page.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Metadata } from "next";
@@ -19,7 +19,7 @@ function getBaseUrl() {
 }
 
 const BASE_URL = getBaseUrl();
-const PAGE_URL = `${BASE_URL}/scorecard`;
+const PAGE_URL = `${BASE_URL}/scorecard-system`;
 const PERSON_ID = "https://sufianmustafa.com/#sufian-mustafa";
 
 function generateOGImageURL(params: Record<string, string>) {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   creator: "Sufian Mustafa",
   publisher: "LIONXE",
 
-  alternates: { canonical: "/scorecard" },
+  alternates: { canonical: "/scorecard-system" },
 
   openGraph: {
     type: "website",

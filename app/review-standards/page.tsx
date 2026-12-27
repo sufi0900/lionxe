@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // LIONXE.COM — REVIEW STANDARD PAGE (Server Component Wrapper)
 // Full SEO: Metadata + JSON-LD Schema + AEO/GEO Search Optimization
-// File: app/review-standard/page.tsx
+// File: app/review-standards/page.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Metadata } from "next";
@@ -19,7 +19,7 @@ function getBaseUrl() {
 }
 
 const BASE_URL = getBaseUrl();
-const PAGE_URL = `${BASE_URL}/review-standard`;
+const PAGE_URL = `${BASE_URL}/review-standards`;
 const PERSON_ID = "https://sufianmustafa.com/#sufian-mustafa";
 
 function generateOGImageURL(params: Record<string, string>) {
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   creator: "Sufian Mustafa",
   publisher: "LIONXE",
 
-  alternates: { canonical: "/review-standard" },
+  alternates: { canonical: "/review-standards" },
 
   openGraph: {
     type: "website",
