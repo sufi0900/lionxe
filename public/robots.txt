@@ -1,5 +1,11 @@
-# public/robots.txt
+# public/robots.txt — LIONXE (https://lionxe.com)
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /studio/
+Disallow: /test/
+Disallow: /error/
 
-Sitemap: https://www.doitwithai.tools/api/sitemap.xml
+Sitemap: https://lionxe.com/sitemap.xml

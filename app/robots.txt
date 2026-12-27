@@ -1,5 +1,5 @@
-# Dedicated to making doitwithai.tools accessible to all AI and Search Bots
-# Optimized for Google, GPT, Claude, and Perplexity
+# LIONXE (https://lionxe.com) robots.txt
+# Accessible to search engines and AI crawlers
 
 User-agent: *
 Allow: /
@@ -7,8 +7,16 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /_next/
 Disallow: /studio/
+Disallow: /test/
+Disallow: /error/
 
-# Explicitly allow AI Bots (Ensures they bypass any general restrictions)
+# Explicitly allow major search and AI bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -27,12 +35,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /
-
-# Sitemap links for better indexing
-Sitemap: https://doitwithai.tools/sitemap.xml
-Sitemap: https://doitwithai.tools/image-sitemap.xml
+Sitemap: https://lionxe.com/sitemap.xml

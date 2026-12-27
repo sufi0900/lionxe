@@ -1,147 +1,168 @@
-// sitemap.js - FIXED VERSION
-import { fetchURLs } from '../app/lib/sanity';
+// app/sitemap.js — Dynamic + Static XML Sitemap for https://lionxe.com
+import { client } from "@/sanity/lib/client";
+import { STATIC_AUDITS } from "@/app/lib/audits-static-data";
 
-const baseURL = 'https://doitwithai.tools';
+export const revalidate = 3600; // Revalidate every hour for new Sanity audits
 
-// Define the correct URL mapping for your schema types
-const SCHEMA_TYPE_TO_URL_PREFIX = {
-    'makemoney': 'ai-learn-earn',
-    'aitool': 'ai-tools', 
-    'coding': 'ai-code',
-    'seo': 'ai-seo',
-    'freeResources': 'free-ai-resource' 
-};
+const BASE_URL = "https://lionxe.com";
+
+async function getPublishedAuditSlugs() {
+  const query = `*[_type == "lionxeReview" && defined(slug.current)] | order(publishedAt desc) {
+    "slug": slug.current,
+    _updatedAt,
+    publishedAt
+  }`;
+
+  try {
+    const reviews = await client.fetch(query);
+    return Array.isArray(reviews) ? reviews : [];
+  } catch (error) {
+    console.error("[sitemap] Failed to fetch Sanity lionxeReview entries:", error?.message || error);
+    return [];
+  }
+}
 
 export default async function sitemap() {
-    try {
-        // Fetch all posts from Sanity.io
-        const posts = await fetchURLs();
+  const now = new Date();
 
-        // Map the fetched posts to the sitemap format with correct URL prefixes
-        const sitemapEntries = posts.map(post => {
-            const urlPrefix = SCHEMA_TYPE_TO_URL_PREFIX[post._type] || post._type;
-            
-            return {
-                url: `${baseURL}/${urlPrefix}/${post.slug}`,
-                lastModified: new Date(post._updatedAt || Date.now()),
-                changeFrequency: 'weekly',
-                priority: 0.7,
-            };
-        });
+  const staticRoutes = [
+    {
+      url: BASE_URL,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    // Core Framework & Scoring Standard
+    {
+      url: `${BASE_URL}/framework`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.95,
+    },
+    {
+      url: `${BASE_URL}/rubric`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.95,
+    },
+    {
+      url: `${BASE_URL}/audits`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    // The 4 LIONXE Pillars
+    {
+      url: `${BASE_URL}/long-term-logic`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/internal-optimization`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/non-negotiable-integrity`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/exceptional-distinction`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    // Standards, Scorecard & Case Studies
+    {
+      url: `${BASE_URL}/review-standards`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/scorecard-system`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/case-studies/pakistan-digital-agency-home-services-audit`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    // Organization & Info
+    {
+      url: `${BASE_URL}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/founder`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/faq`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${BASE_URL}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    // Legal
+    {
+      url: `${BASE_URL}/privacy-policy`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/terms`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+  ];
 
-        // Add all your static routes (THIS WAS MISSING!)
-        const staticRoutes = [
-            // Homepage
-            {
-                url: baseURL,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 1.0,
-            },
-            // Main category pages
-            {
-                url: `${baseURL}/ai-tools`,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}/ai-seo`,
-                lastModified: new Date(),
-                changeFrequency: 'daily', 
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}/ai-code`,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}/ai-learn-earn`,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 0.9,
-            },
-            {
-                url: `${baseURL}/free-ai-resource`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.8,
-            },
-            {
-                url: `${baseURL}/blogs`,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 0.8,
-            },
-            // Other important pages
-            {
-                url: `${baseURL}/about`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.6,
-            },
-            {
-                url: `${baseURL}/contact`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.5,
-            },
-            {
-                url: `${baseURL}/blogs`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.7,
-            },
-            // Newly added static pages
-            {
-                url: `${baseURL}/navigation`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.6,
-            },
-            {
-                url: `${baseURL}/author/sufian-mustafa`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.5,
-            },
-            {
-                url: `${baseURL}/faq`,
-                lastModified: new Date(),
-                changeFrequency: 'monthly',
-                priority: 0.6,
-            },
-            {
-                url: `${baseURL}/categories`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: 0.7,
-            },
-        ];
+  // Static audit registry entries (e.g. /audits/brooklyn-area-rug-cleaning-independent-assessment)
+  const staticAuditEntries = (STATIC_AUDITS || [])
+    .filter((audit) => Boolean(audit?.slug))
+    .map((audit) => ({
+      url: `${BASE_URL}/audits/${audit.slug}`,
+      lastModified: audit.auditDate ? new Date(audit.auditDate) : now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    }));
 
-        // Combine dynamic and static entries
-        const allEntries = [...sitemapEntries, ...staticRoutes];
-        
-        // Remove duplicates and sort by priority
-        const uniqueEntries = allEntries.filter((entry, index, self) => 
-            index === self.findIndex(e => e.url === entry.url)
-        );
+  // Dynamic Sanity audit reviews (auto-discovered as new lionxeReview docs are published)
+  const sanityReviews = await getPublishedAuditSlugs();
+  const sanityAuditEntries = sanityReviews
+    .filter((review) => Boolean(review?.slug))
+    .map((review) => ({
+      url: `${BASE_URL}/audits/${review.slug}`,
+      lastModified: new Date(review._updatedAt || review.publishedAt || now),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    }));
 
-        return uniqueEntries.sort((a, b) => b.priority - a.priority);
-        
-    } catch (error) {
-        console.error('Error generating sitemap:', error);
-        
-        // Return at least static routes if dynamic fetch fails
-        return [
-            {
-                url: baseURL,
-                lastModified: new Date(),
-                changeFrequency: 'daily',
-                priority: 1.0,
-            }
-        ];
-    }
+  // Combine, deduplicate by URL (Sanity entries override static duplicates if migrated), and sort by priority
+  const seen = new Set();
+  const combined = [...staticRoutes, ...sanityAuditEntries, ...staticAuditEntries].filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
+
+  return combined.sort((a, b) => b.priority - a.priority);
 }
